@@ -1,0 +1,56 @@
+{% extends "magazin_muzica/baza.html" %}
+
+{% block title %}Contact{% endblock %}
+
+{% block content %}
+<section class="card">
+    <h1>Contact</h1>
+    <form method="post" enctype="multipart/form-data" id="form-contact" novalidate>
+        {% csrf_token %}
+        {{ form.as_div }}
+        <p id="max-imagini" hidden>S-a atins numărul maxim de 3 imagini.</p>
+        <button type="submit" class="btn" id="trimite" disabled>Trimite</button>
+        <button type="reset" class="btn btn-gri">Resetează</button>
+    </form>
+</section>
+{{ departamente|json_script:"departamente" }}
+{% endblock %}
+
+{% block scripts %}
+<script>
+    const cnp = document.getElementById('id_cnp');
+    const contor = document.createElement('span');
+    cnp.after(contor);
+    cnp.oninput = () => contor.textContent = cnp.value.replace(/\D/g, '').length + ' / 13 cifre';
+    cnp.oninput();
+
+    const departamente = JSON.parse(document.getElementById('departamente').textContent);
+    const tip = document.getElementById('id_tip_mesaj');
+    const dep = document.getElementById('id_departament');
+    tip.onchange = () => {
+        const ales = dep.value;
+        dep.innerHTML = '<option value="neselectat">neselectat</option>';
+        for (const [cod, nume] of departamente[tip.value] || []) {
+            dep.add(new Option(nume, cod, false, cod === ales));
+        }
+    };
+    tip.onchange();
+
+    const imagini = [1, 2, 3].map(i => document.getElementById('id_imagine' + i));
+    const arataImagini = () => {
+        imagini[1].parentElement.hidden = !imagini[0].files.length;
+        imagini[2].parentElement.hidden = !(imagini[0].files.length && imagini[1].files.length);
+        document.getElementById('max-imagini').hidden = !imagini[2].files.length;
+    };
+    imagini.forEach(camp => camp.onchange = arataImagini);
+    arataImagini();
+
+    const gdpr = document.getElementById('id_gdpr');
+    gdpr.onchange = () => document.getElementById('trimite').disabled = !gdpr.checked;
+    gdpr.onchange();
+
+    document.getElementById('form-contact').onreset = () => setTimeout(() => {
+        cnp.oninput(); tip.onchange(); arataImagini(); gdpr.onchange();
+    });
+</script>
+{% endblock %}

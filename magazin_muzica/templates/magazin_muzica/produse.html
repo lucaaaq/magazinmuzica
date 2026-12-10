@@ -1,0 +1,63 @@
+{% extends "magazin_muzica/baza.html" %}
+{% load static %}
+
+{% block title %}{{ categorie.nume|default:"Produse" }}{% endblock %}
+
+{% block content %}
+{% if categorie %}
+    <section class="card" style="border-left: 10px solid {{ categorie.culoare }};">
+        <h1 style="color: {{ categorie.culoare }};"><i class="{{ categorie.sigla }}"></i> {{ categorie.nume }}</h1>
+        <p>{{ categorie.descriere }}</p>
+    </section>
+{% else %}
+    <h1>Toate produsele</h1>
+{% endif %}
+
+<section class="card">
+    <form method="get" action="{{ request.path }}">
+        {% for tag, link in taguri_active %}<input type="hidden" name="tag" value="{{ tag }}">{% endfor %}
+        {{ form.non_field_errors }}
+        <div class="form-filtre">{{ form.as_div }}</div>
+        <button type="submit" class="btn">Filtrează</button>
+        <button type="button" class="btn btn-gri" id="reset">Resetează filtrele</button>
+    </form>
+</section>
+
+{% if taguri_active %}
+    <p>Taguri active:
+        {% for tag, link_eliminare in taguri_active %}<a href="{{ link_eliminare }}" class="tag tag-activ">{{ tag }} ✕</a>{% endfor %}
+    </p>
+{% endif %}
+
+{% include "magazin_muzica/paginare.html" %}
+<p>Se afișează produsele între {{ pagina.start_index }} și {{ pagina.end_index }} din {{ pagina.paginator.count }} produse.</p>
+
+<div class="grid-produse coloane-{{ nr_coloane }}">
+    {% for produs in pagina %}
+        <article class="produs {% if produs.stoc < stoc_min %}stoc-limitat{% endif %}" style="border-top-color: {{ produs.categorie.culoare }};">
+            <a href="{{ produs.categorie.get_absolute_url }}" class="categorie" style="background: {{ produs.categorie.culoare }};">
+                <i class="{{ produs.categorie.sigla }}"></i> {{ produs.categorie.nume }}
+            </a>
+            {% if produs.stoc < stoc_min %}<span class="badge-stoc">Stoc limitat</span>{% endif %}
+            <img src="{% if produs.imagine %}{{ produs.imagine.url }}{% else %}{% static 'imagini/imagine_indisponibila.svg' %}{% endif %}" alt="{{ produs.nume }}">
+            <h2><a href="{{ produs.get_absolute_url }}">{{ produs.nume }}</a></h2>
+            <p>Preț: <b>{{ produs.pret }} RON</b></p>
+            <p>Brand: {{ produs.brand.nume }}</p>
+            <p>Stoc: {{ produs.stoc }} buc.</p>
+            <p>{% for tag, link in produs.linkuri_taguri %}<a href="{{ link }}" class="tag">{{ tag }}</a>{% endfor %}</p>
+        </article>
+    {% endfor %}
+</div>
+
+{% include "magazin_muzica/paginare.html" %}
+{% endblock %}
+
+{% block scripts %}
+<script>
+    document.getElementById('reset').onclick = function () {
+        if (confirm('Vei pierde toate filtrele puse. Continui?')) {
+            window.location = '{{ request.path }}';
+        }
+    };
+</script>
+{% endblock %}

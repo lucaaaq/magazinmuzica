@@ -1,0 +1,20 @@
+{% extends "magazin_muzica/baza.html" %}
+
+{% block title %}{{ brand.nume }}{% endblock %}
+
+{% block content %}
+<section class="card">
+    <h1>{{ brand.nume }}</h1>
+    <p>Țara de origine: {{ brand.tara_origine }}, înființat în {{ brand.an_infiintare }}</p>
+    {% if brand.website %}<p><a href="{{ brand.website }}">{{ brand.website }}</a></p>{% endif %}
+    <p>{{ brand.descriere|default:"" }}</p>
+    <h2>Produsele brandului</h2>
+    <ul>
+        {% for produs in brand.produse.all %}
+            <li><a href="{{ produs.get_absolute_url }}">{{ produs.nume }}</a> - {{ produs.pret }} RON</li>
+        {% empty %}
+            <li>Momentan nu avem produse de la acest brand.</li>
+        {% endfor %}
+    </ul>
+</section>
+{% endblock %}

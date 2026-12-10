@@ -1,0 +1,17 @@
+{% extends "magazin_muzica/baza.html" %}
+{% load static %}
+
+{% block title %}Despre noi{% endblock %}
+
+{% block content %}
+<section class="card">
+    <h1>Despre Symphonia Music Store</h1>
+    <p>Misiunea noastră este să oferim instrumente reglate impecabil, atât pentru începători, cât și pentru profesioniști.</p>
+    <img src="{% static 'imagini/atelier_lutier.svg' %}" alt="Atelierul de lutierie" class="imagine-mare">
+</section>
+
+<section class="card">
+    <h2>Echipa</h2>
+    <p>Chitariști, pianiști și ingineri de sunet cu peste 12 ani de experiență.</p>
+</section>
+{% endblock %}

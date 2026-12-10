@@ -1,0 +1,5 @@
+<div style="font-family: Arial, sans-serif;">
+    <h1>Contul tău a fost {{ stare }}</h1>
+    <p>Salut {{ utilizator.username }}, un moderator ți-a {{ stare }} contul.
+       {% if utilizator.blocat %}Nu te vei mai putea loga până la deblocare.{% else %}Te poți loga din nou.{% endif %}</p>
+</div>

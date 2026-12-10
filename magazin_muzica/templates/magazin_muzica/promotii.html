@@ -1,0 +1,15 @@
+{% extends "magazin_muzica/baza.html" %}
+
+{% block title %}Promoții{% endblock %}
+
+{% block content %}
+<section class="card">
+    <h1>Creează o promoție</h1>
+    <p>E-mailul ajunge la utilizatorii care au vizualizat recent produse din categoriile alese.</p>
+    <form method="post" novalidate>
+        {% csrf_token %}
+        {{ form.as_div }}
+        <button type="submit" class="btn">Salvează și trimite</button>
+    </form>
+</section>
+{% endblock %}

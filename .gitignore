@@ -1,0 +1,11 @@
+__pycache__/
+*.pyc
+.venv/
+venv/
+logs/
+media/
+staticfiles/
+magazin_muzica/Mesaje_nerezolvate/
+backup_*.sql
+.DS_Store
+arhive_accesari/

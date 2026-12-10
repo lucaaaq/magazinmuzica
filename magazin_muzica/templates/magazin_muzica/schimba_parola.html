@@ -1,0 +1,14 @@
+{% extends "magazin_muzica/baza.html" %}
+
+{% block title %}Schimbă parola{% endblock %}
+
+{% block content %}
+<section class="card">
+    <h1>Schimbă parola</h1>
+    <form method="post">
+        {% csrf_token %}
+        {{ form.as_div }}
+        <button type="submit" class="btn">Schimbă parola</button>
+    </form>
+</section>
+{% endblock %}

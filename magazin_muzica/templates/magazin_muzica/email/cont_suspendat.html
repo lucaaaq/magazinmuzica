@@ -1,0 +1,6 @@
+<div style="font-family: Arial, sans-serif;">
+    <h1 style="color: red;">Cont suspendat temporar</h1>
+    <p>Salut {{ utilizator.username }}, din cauza prea multor logări eșuate contul tău a fost suspendat
+       până pe {{ utilizator.suspendat_pana_la|date:"d.m.Y" }} la ora {{ utilizator.suspendat_pana_la|date:"H:i" }}.</p>
+    <p>Îl poți debloca mai devreme: <a href="{{ link }}">cere deblocare</a> ({{ link }})</p>
+</div>

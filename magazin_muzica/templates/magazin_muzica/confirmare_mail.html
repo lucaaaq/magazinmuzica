@@ -1,0 +1,22 @@
+{% extends "magazin_muzica/baza.html" %}
+
+{% block title %}Confirmare e-mail{% endblock %}
+
+{% block content %}
+<section class="card">
+    {% if stare == 'confirmat' %}
+        <h1>Bun venit, {{ utilizator.first_name }}!</h1>
+        <p>Adresa ta de e-mail a fost confirmată. Acum te poți loga, îți poți completa profilul
+           și vei primi oferte pentru instrumentele care te interesează.</p>
+        <a href="{% url 'magazin_muzica:profil' %}" class="btn">Mergi la profil</a>
+    {% elif stare == 'deja_confirmat' %}
+        <h1>E-mailul a fost deja confirmat</h1>
+        <a href="{% url 'magazin_muzica:profil' %}" class="btn">Mergi la profil</a>
+    {% elif stare == 'expirat' %}
+        <h1 class="rosu">Linkul a expirat</h1>
+        <a href="{% url 'magazin_muzica:retrimite_confirmare' %}" class="btn">Trimite-mi un link nou</a>
+    {% else %}
+        <h1 class="rosu">Link invalid</h1>
+    {% endif %}
+</section>
+{% endblock %}

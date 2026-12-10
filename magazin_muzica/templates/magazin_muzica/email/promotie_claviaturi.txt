@@ -1,0 +1,12 @@
+{% autoescape off %}{{ promotie.subiect }}
+
+Salut, pianistule!
+
+Pentru că te-au interesat claviaturile noastre, promoția „{{ promotie.nume }}” îți oferă {{ promotie.procent_reducere }}% reducere la toată categoria {{ categorie.nume }}.
+{{ promotie.mesaj }}
+{% if promotie.cod_promotional %}Cod promoțional: {{ promotie.cod_promotional }}{% endif %}
+Bonus: la orice pian digital din promoție primești gratuit un stand și o pedală de sustain.
+
+Oferta e valabilă până pe {{ promotie.data_expirare|date:"d.m.Y H:i" }}.
+Vezi claviaturile: {{ link }}
+{% endautoescape %}

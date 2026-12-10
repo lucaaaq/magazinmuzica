@@ -1,0 +1,11 @@
+{% extends "magazin_muzica/baza.html" %}
+
+{% block title %}Pagina nu a fost găsită{% endblock %}
+
+{% block content %}
+<section class="card">
+    <h1 class="rosu">Eroare 404</h1>
+    <p>{{ mesaj }}</p>
+    <a href="{% url 'magazin_muzica:produse' %}" class="btn">Înapoi la produse</a>
+</section>
+{% endblock %}

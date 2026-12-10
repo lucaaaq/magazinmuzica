@@ -1,0 +1,21 @@
+{% extends "magazin_muzica/baza.html" %}
+
+{% block title %}Mesaje {{ departament.nume }}{% endblock %}
+
+{% block content %}
+<h1>Mesaje {{ departament.nume }} {% if data %}din {{ data }}{% endif %}</h1>
+
+{% for m in lista %}
+    <article class="card-mesaj {% if m.date.urgent %}urgent{% endif %}" style="border-left-color: {{ m.culoare }};">
+        <h2>{% if m.date.urgent %}<span class="rosu">URGENT</span>{% endif %} {{ m.date.subiect }}</h2>
+        <dl>
+            <dt>fișier</dt><dd>{{ m.fisier }}</dd>
+            {% for camp, valoare in m.date.items %}
+                <dt>{{ camp }}</dt><dd>{% if camp == 'mesaj' %}{{ valoare|safe }}{% else %}{{ valoare }}{% endif %}</dd>
+            {% endfor %}
+        </dl>
+    </article>
+{% empty %}
+    <p>Nu există mesaje.</p>
+{% endfor %}
+{% endblock %}

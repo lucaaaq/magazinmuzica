@@ -1,0 +1,41 @@
+{% extends "magazin_muzica/baza.html" %}
+{% load static %}
+
+{% block content %}
+{% if user.is_authenticated %}
+    <a href="{% url 'magazin_muzica:activeaza_oferta' %}" id="banner-oferta" class="banner-oferta" hidden>
+        Ofertă reducere 50%
+    </a>
+{% endif %}
+
+<section class="card">
+    <h1>Bine ați venit la Symphonia Music Store!</h1>
+    <p>Symphonia Music Store este un magazin online de instrumente muzicale acustice și electronice
+       (chitare, claviaturi, tobe, viori, echipamente de studio), care oferă și servicii de lutierie și reglaj.</p>
+    <img src="{% static 'imagini/banner_magazin.svg' %}" alt="Showroom Symphonia" class="imagine-mare">
+</section>
+
+<section id="promotii" class="card">
+    <h2>Promoții curente</h2>
+    <p>La orice chitară de peste 1.500 RON primești gratuit un reglaj complet și un set de corzi.</p>
+</section>
+
+<section id="orar" class="card">
+    <h2>Orarul showroom-ului</h2>
+    <p>Luni - Vineri: 10:00 - 19:00, Sâmbătă: 10:00 - 15:00.</p>
+</section>
+
+<section id="atelier" class="card">
+    <h2>Atelierul de lutierie</h2>
+    <p>Retastare, reglaj de intonație și reparații pentru instrumentele cu corzi.</p>
+</section>
+{% endblock %}
+
+{% block scripts %}
+<script>
+    const banner = document.getElementById('banner-oferta');
+    if (banner && Math.random() < 0.3) {
+        banner.hidden = false;
+    }
+</script>
+{% endblock %}

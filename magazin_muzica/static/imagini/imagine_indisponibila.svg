@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="400" height="260" viewBox="0 0 400 260">
+  <rect width="400" height="260" fill="#e9ecef" rx="12" />
+  <circle cx="200" cy="105" r="42" fill="#adb5bd" />
+  <text x="200" y="118" font-size="38" text-anchor="middle" fill="#495057" font-family="Arial">♪</text>
+  <text x="200" y="195" font-size="22" font-weight="bold" text-anchor="middle" fill="#1d3557" font-family="Arial">Imagine indisponibilă</text>
+</svg>

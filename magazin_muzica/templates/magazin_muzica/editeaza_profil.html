@@ -1,0 +1,16 @@
+{% extends "magazin_muzica/baza.html" %}
+
+{% block title %}Actualizează date{% endblock %}
+
+{% block content %}
+<section class="card">
+    <h1>Actualizează date</h1>
+    <form method="post" novalidate>
+        {% csrf_token %}
+        {{ form.as_div }}
+        <h2>Profil (opțional)</h2>
+        {{ form_profil.as_div }}
+        <button type="submit" class="btn">Salvează</button>
+    </form>
+</section>
+{% endblock %}

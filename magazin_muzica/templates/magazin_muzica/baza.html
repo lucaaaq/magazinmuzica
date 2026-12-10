@@ -1,0 +1,108 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}Symphonia Music Store{% endblock %}</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <link rel="stylesheet" href="{% static 'css/nav.css' %}">
+</head>
+<body>
+<header>
+    <a class="titlu-site" href="{% url 'magazin_muzica:index' %}">{{ date_firma.nume_firma }}</a>
+    <nav>
+        <ul class="meniu">
+            <li>
+                <a href="{% url 'magazin_muzica:index' %}">Acasă ▾</a>
+                <ul class="submeniu">
+                    <li><a href="{% url 'magazin_muzica:index' %}#promotii">Promoții</a></li>
+                    <li><a href="{% url 'magazin_muzica:index' %}#orar">Orar</a></li>
+                    <li><a href="{% url 'magazin_muzica:index' %}#atelier">Atelier</a></li>
+                </ul>
+            </li>
+            <li><a href="{% url 'magazin_muzica:produse' %}">Produse</a></li>
+            <li>
+                <a href="#">Categorii ▾</a>
+                <ul class="submeniu">
+                    {% for categorie in categorii_meniu %}
+                        <li><a href="{{ categorie.get_absolute_url }}"><i class="{{ categorie.sigla }}"></i> {{ categorie.nume }}</a></li>
+                    {% endfor %}
+                </ul>
+            </li>
+            <li>
+                <a href="{% url 'magazin_muzica:despre' %}">Despre ▾</a>
+                <ul class="submeniu">
+                    <li><a href="{% url 'magazin_muzica:despre' %}">Despre noi</a></li>
+                    <li><a href="{% url 'magazin_muzica:istoric' %}">Istoric</a></li>
+                </ul>
+            </li>
+            <li><a href="{% url 'magazin_muzica:contact' %}">Contact</a></li>
+            <li><a href="{% url 'magazin_muzica:cos_virtual' %}">Coș virtual</a></li>
+
+            {% if perms.magazin_muzica.add_produs or este_admin_site %}
+            <li>
+                <a href="#">Administrare ▾</a>
+                <ul class="submeniu">
+                    {% if perms.magazin_muzica.add_produs %}
+                        <li><a href="{% url 'magazin_muzica:adauga_produs' %}">Adaugă produs</a></li>
+                    {% endif %}
+                    {% if perms.magazin_muzica.add_promotie %}
+                        <li><a href="{% url 'magazin_muzica:promotii' %}">Promoții</a></li>
+                    {% endif %}
+                    {% if este_admin_site %}
+                        <li><a href="{% url 'magazin_muzica:info' %}">Info server</a></li>
+                        <li><a href="{% url 'magazin_muzica:log' %}">Log accesări</a></li>
+                    {% endif %}
+                </ul>
+            </li>
+            {% endif %}
+
+            {% if user.is_authenticated %}
+                <li>
+                    <a href="{% url 'magazin_muzica:profil' %}">{{ user.username }} ▾</a>
+                    <ul class="submeniu">
+                        <li><a href="{% url 'magazin_muzica:profil' %}">Profil</a></li>
+                        <li><a href="{% url 'magazin_muzica:logout' %}">Logout</a></li>
+                    </ul>
+                </li>
+            {% else %}
+                <li><a href="{% url 'magazin_muzica:login' %}">Login</a></li>
+                <li><a href="{% url 'magazin_muzica:inregistrare' %}">Înregistrare</a></li>
+            {% endif %}
+        </ul>
+    </nav>
+</header>
+
+<main>
+    {% if messages %}
+        <ul class="mesaje">
+            {% for mesaj in messages %}
+                <li class="mesaj mesaj-{{ mesaj.tags }}">{{ mesaj }}</li>
+            {% endfor %}
+        </ul>
+    {% endif %}
+    {% block content %}{% endblock %}
+</main>
+
+<footer>
+    <div class="footer-grid">
+        <div>
+            <h3>{{ date_firma.nume_firma }}</h3>
+            <p>Înființată în {{ date_firma.an_infiintare }}</p>
+            <p>{{ date_firma.adresa_sediu }}</p>
+        </div>
+        <div>
+            <p>Telefon: {{ date_firma.telefon }}</p>
+            <p>E-mail: {{ date_firma.email_contact }}</p>
+            <p>Program: {{ date_firma.program_atelier }}</p>
+        </div>
+        <div>
+            <p>IP-ul tău: {{ ip_utilizator }}</p>
+            <p>&copy; {% now "Y" %} {{ date_firma.nume_firma }}. Toate drepturile rezervate.</p>
+        </div>
+    </div>
+</footer>
+{% block scripts %}{% endblock %}
+</body>
+</html>

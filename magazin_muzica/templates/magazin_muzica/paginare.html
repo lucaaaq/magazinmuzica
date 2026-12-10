@@ -1,0 +1,5 @@
+<div class="paginare">
+    <span>{% if pagina.has_previous %}<a href="{% querystring pagina=pagina.previous_page_number %}" class="btn">« Anterioara</a>{% endif %}</span>
+    <b>Pagina {{ pagina.number }} din {{ pagina.paginator.num_pages }}</b>
+    <span>{% if pagina.has_next %}<a href="{% querystring pagina=pagina.next_page_number %}" class="btn">Următoarea »</a>{% endif %}</span>
+</div>

@@ -1,0 +1,16 @@
+{% extends "magazin_muzica/baza.html" %}
+
+{% block title %}Profil{% endblock %}
+
+{% block content %}
+<section class="card">
+    <h1>Profilul meu</h1>
+    <table>
+        {% for camp, valoare in date.items %}
+            <tr><td>{{ camp }}</td><td>{{ valoare }}</td></tr>
+        {% endfor %}
+    </table>
+    <a href="{% url 'magazin_muzica:editeaza_profil' %}" class="btn">Actualizează date</a>
+    <a href="{% url 'magazin_muzica:schimba_parola' %}" class="btn btn-gri">Schimbă parola</a>
+</section>
+{% endblock %}

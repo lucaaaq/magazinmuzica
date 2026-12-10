@@ -1,0 +1,16 @@
+{% extends "magazin_muzica/baza.html" %}
+
+{% block title %}Înregistrare{% endblock %}
+
+{% block content %}
+<section class="card">
+    <h1>Creează un cont</h1>
+    <form method="post" novalidate>
+        {% csrf_token %}
+        {{ form.as_div }}
+        <h2>Profil (opțional)</h2>
+        {{ form_profil.as_div }}
+        <button type="submit" class="btn">Înregistrează-te</button>
+    </form>
+</section>
+{% endblock %}

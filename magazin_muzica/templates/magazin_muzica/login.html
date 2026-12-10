@@ -1,0 +1,32 @@
+{% extends "magazin_muzica/baza.html" %}
+
+{% block title %}Login{% endblock %}
+
+{% block content %}
+<section class="card">
+    <h1>Login</h1>
+    <form method="post" novalidate>
+        {% csrf_token %}
+        {{ form.as_div }}
+        <button type="submit" class="btn">Login</button>
+    </form>
+</section>
+
+{% if suspendat %}
+    <section class="card">
+        <h2 class="rosu">Contul este suspendat temporar</h2>
+        <p>Din cauza prea multor logări eșuate, contul {{ suspendat.username }} este blocat până pe
+           <b>{{ suspendat.suspendat_pana_la|date:"d.m.Y" }}</b> la ora <b>{{ suspendat.suspendat_pana_la|date:"H:i:s" }}</b>.</p>
+        <a href="{% url 'magazin_muzica:cere_deblocare' %}?username={{ suspendat.username|urlencode }}" class="btn">
+            Trimite-mi pe e-mail linkul de deblocare
+        </a>
+    </section>
+{% endif %}
+
+{% if email_neconfirmat %}
+    <section class="card">
+        <p>Nu ai primit e-mailul de confirmare?</p>
+        <a href="{% url 'magazin_muzica:retrimite_confirmare' %}" class="btn">Retrimite e-mailul de confirmare</a>
+    </section>
+{% endif %}
+{% endblock %}

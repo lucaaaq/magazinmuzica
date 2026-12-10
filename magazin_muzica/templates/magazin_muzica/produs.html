@@ -1,0 +1,44 @@
+{% extends "magazin_muzica/baza.html" %}
+{% load static %}
+
+{% block title %}{{ produs.nume }}{% endblock %}
+
+{% block content %}
+<section class="card {% if produs.stoc < stoc_min %}stoc-limitat{% endif %}" style="border-top: 8px solid {{ produs.categorie.culoare }};">
+    <h1>{{ produs.nume }}</h1>
+    <a href="{{ produs.categorie.get_absolute_url }}" class="categorie" style="background: {{ produs.categorie.culoare }};">
+        <i class="{{ produs.categorie.sigla }}"></i> {{ produs.categorie.nume }}
+    </a>
+    {% if produs.stoc < stoc_min %}<span class="badge-stoc">Stoc limitat: {{ produs.stoc }} buc.</span>{% endif %}
+
+    <img src="{% if produs.imagine %}{{ produs.imagine.url }}{% else %}{% static 'imagini/imagine_indisponibila.svg' %}{% endif %}" alt="{{ produs.nume }}" class="imagine-mare">
+    <table>
+        <tr><td>Preț</td><td><b>{{ produs.pret }} RON</b></td></tr>
+        <tr><td>Brand</td><td><a href="{{ produs.brand.get_absolute_url }}">{{ produs.brand.nume }}</a></td></tr>
+        <tr><td>Furnizor</td><td>{{ produs.furnizor.nume|default:"-" }}</td></tr>
+        <tr><td>Stoc</td><td>{{ produs.stoc }} buc.</td></tr>
+        <tr><td>Nivel recomandat</td><td>{{ produs.get_nivel_recomandat_display }}</td></tr>
+        <tr><td>Material</td><td>{{ produs.material_principal|default:"-" }}</td></tr>
+        <tr><td>Greutate</td><td>{{ produs.greutate_kg }} kg</td></tr>
+        <tr><td>Acustic</td><td>{{ produs.acustic|yesno:"Da,Nu" }}</td></tr>
+        <tr><td>Garanție</td><td>{{ produs.garantie_luni }} luni</td></tr>
+        <tr><td>Adăugat la</td><td>{{ produs.data_adaugare|date:"d.m.Y H:i" }}</td></tr>
+        <tr><td>Servicii</td><td>{{ produs.servicii_aditionale.all|join:", "|default:"-" }}</td></tr>
+        <tr><td>Descriere</td><td>{{ produs.descriere|default:"-" }}</td></tr>
+    </table>
+    <p>Taguri: {% for tag in produs.taguri %}<a href="{% url 'magazin_muzica:produse' %}?tag={{ tag|urlencode }}" class="tag">{{ tag }}</a>{% endfor %}</p>
+</section>
+
+<section class="card">
+    <h2>Produse din aceeași categorie</h2>
+    <div class="grid-produse">
+        {% for p in similare %}
+            <a href="{{ p.get_absolute_url }}" class="produs" style="border-top-color: {{ p.categorie.culoare }};">
+                <img src="{% if p.imagine %}{{ p.imagine.url }}{% else %}{% static 'imagini/imagine_indisponibila.svg' %}{% endif %}" alt="{{ p.nume }}">
+                <h3>{{ p.nume }}</h3>
+                <p>{{ p.pret }} RON</p>
+            </a>
+        {% endfor %}
+    </div>
+</section>
+{% endblock %}

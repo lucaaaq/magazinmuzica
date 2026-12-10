@@ -1,0 +1,15 @@
+{% extends "magazin_muzica/baza.html" %}
+
+{% block title %}Informații despre server{% endblock %}
+
+{% block content %}
+<section class="card">
+    <h1>Informații despre server</h1>
+    {{ sectiune_data|safe }}
+    <p>
+        <a href="?data=zi">doar data (?data=zi)</a> |
+        <a href="?data=timp">doar ora (?data=timp)</a> |
+        <a href="?">data și ora</a>
+    </p>
+</section>
+{% endblock %}

@@ -1,0 +1,16 @@
+{% extends "magazin_muzica/baza.html" %}
+
+{% block title %}Eroare 403{% endblock %}
+
+{% block content %}
+<section class="card">
+    <p>{% if user.is_authenticated %}Salut {{ user.username }}{% else %}Salut preastimate anonim{% endif %}</p>
+    <h1 class="rosu">{% if titlu %}{{ titlu }}{% else %}Eroare 403{% endif %}</h1>
+    <p>Nu este permis accesul la resursa curentă.</p>
+    <p>{{ mesaj_personalizat }}</p>
+    <p>Ai ajuns pe o pagină 403 de {{ nr_403 }} ori în această sesiune.</p>
+    {% if nr_403 > n_max_403 %}
+        <p class="rosu">Atenție! Ai depășit numărul maxim de {{ n_max_403 }} accesări interzise.</p>
+    {% endif %}
+</section>
+{% endblock %}

@@ -1,0 +1,20 @@
+{% extends "magazin_muzica/baza.html" %}
+
+{% block title %}{{ magazin.nume }}{% endblock %}
+
+{% block content %}
+<section class="card">
+    <h1>{{ magazin.nume }}</h1>
+    <p>Adresa: {{ magazin.adresa }}, {{ magazin.oras }}</p>
+    <p>Telefon: {{ magazin.telefon }}</p>
+    <p>Status: {{ magazin.get_status_display }}</p>
+    <h2>Raioane acustice</h2>
+    <ul>
+        {% for raion in magazin.raioane.all %}
+            <li>{{ raion.cod_raion }} - {{ raion.nume_zona }} ({{ raion.suprafata_mp }} mp{% if raion.izolat_fonic %}, izolat fonic{% endif %})</li>
+        {% empty %}
+            <li>Magazinul nu are raioane înregistrate.</li>
+        {% endfor %}
+    </ul>
+</section>
+{% endblock %}

@@ -1,0 +1,46 @@
+{% extends "magazin_muzica/baza.html" %}
+
+{% block title %}Log accesări{% endblock %}
+
+{% block content %}
+<section class="card">
+    <h1>Log accesări</h1>
+
+    {% if afisare == 'nr' %}
+        <h2>Număr accesări</h2>
+        <p>De la pornirea serverului s-au înregistrat {{ nr_de_la_pornire }} accesări.</p>
+    {% endif %}
+
+    <h2>Parametri</h2>
+    <p>S-au primit {{ parametri|length }} parametri: {{ parametri|join:", " }}</p>
+
+    {% if afisare == 'detalii' %}
+        <h2>Data și ora accesărilor</h2>
+        <ul>
+            {% for a in accesari %}
+                <li>#{{ a.id }}: {{ a.calculeaza_data }}, ora {{ a.data|time:"H:i:s" }}</li>
+            {% endfor %}
+        </ul>
+    {% endif %}
+
+    {% if coloane %}
+        <table>
+            <tr>{% for coloana in coloane %}<th>{{ coloana }}</th>{% endfor %}</tr>
+            {% for rand in randuri %}
+                <tr>{% for valoare in rand %}<td>{{ valoare }}</td>{% endfor %}</tr>
+            {% endfor %}
+        </table>
+    {% else %}
+        <ul>
+            {% for a in accesari %}
+                <li><a href="{% url 'magazin_muzica:accesare' a.id %}">{{ a }}</a></li>
+            {% endfor %}
+        </ul>
+    {% endif %}
+
+    {% if eroare %}<p class="rosu">{{ eroare }}</p>{% endif %}
+
+    <p>Pagina cea mai accesată: {{ cea_mai_accesata.0 }} ({{ cea_mai_accesata.1 }} accesări)</p>
+    <p>Pagina cea mai puțin accesată: {{ cea_mai_putin_accesata.0 }} ({{ cea_mai_putin_accesata.1 }} accesări)</p>
+</section>
+{% endblock %}

@@ -1,0 +1,21 @@
+{% extends "magazin_muzica/baza.html" %}
+
+{% block title %}Accesarea {{ id }}{% endblock %}
+
+{% block content %}
+<section class="card">
+    {% if accesare %}
+        <h1>Accesarea #{{ accesare.id }}</h1>
+        <ul>
+            <li>IP: {{ accesare.ip_client }}</li>
+            <li>Utilizator: {{ accesare.utilizator|default:"anonim" }}</li>
+            <li>URL: {{ accesare.string_url }}</li>
+            <li>Pagina: {{ accesare.pagina }}</li>
+            <li>Data: {{ accesare.calculeaza_data }}, ora {{ accesare.data|time:"H:i:s" }}</li>
+            <li>Parametri: {{ accesare.lista_parametri }}</li>
+        </ul>
+    {% else %}
+        <h1>Nu există accesarea cu id-ul {{ id }}</h1>
+    {% endif %}
+</section>
+{% endblock %}

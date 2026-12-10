@@ -1,0 +1,63 @@
+{% extends "admin/base.html" %}
+{% load static %}
+
+{% block title %}{{ title }} | {{ site_title|default:_('Django site admin') }}{% endblock %}
+
+{% block extrahead %}
+{{ block.super }}
+<style>
+    :root, html[data-theme="light"], html[data-theme="dark"] {
+        --primary: #1d3557;
+        --secondary: #14213d;
+        --header-bg: #14213d;
+        --header-color: #fca311;
+        --primary-fg: #ffffff;
+        --body-bg: #f1faee;
+        --body-fg: #1d3557;
+        --darkened-bg: #e5f4e3;
+        --breadcrumbs-bg: #457b9d;
+        --breadcrumbs-fg: #ffffff;
+        --selected-row: #ffd166;
+        --link-fg: #1d3557;
+    }
+    #header {
+        background: var(--header-bg);
+        color: var(--header-color);
+        border-bottom: 3px solid #fca311;
+    }
+    div.breadcrumbs {
+        background: var(--breadcrumbs-bg);
+        color: var(--breadcrumbs-fg);
+    }
+    #nav-sidebar, #nav-sidebar .module, #nav-sidebar caption, #nav-sidebar th, #nav-sidebar td {
+        background: #dbe9d8;
+    }
+    #result_list tbody tr:has(.utilizator-blocat) td,
+    #result_list tbody tr:has(.utilizator-blocat) th {
+        background: #c9c9c9 !important;
+        color: #555555;
+    }
+    .admin-logo-wrap {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+    }
+    .admin-logo-wrap img {
+        height: 38px;
+        width: 38px;
+        border-radius: 6px;
+        background: #ffffff;
+        padding: 3px;
+    }
+</style>
+{% endblock %}
+
+{% block branding %}
+<div id="site-name" class="admin-logo-wrap">
+    <img src="{% static 'imagini/sigla_admin.svg' %}" alt="Siglă Admin Symphonia">
+    <a href="{% url 'admin:index' %}">{{ site_header|default:_('Django administration') }}</a>
+</div>
+{% if user.is_anonymous %}
+  {% include "admin/color_theme_toggle.html" %}
+{% endif %}
+{% endblock %}

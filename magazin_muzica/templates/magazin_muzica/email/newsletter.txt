@@ -1,0 +1,12 @@
+{% autoescape off %}Salut, {{ utilizator.first_name|default:utilizator.username }}!
+
+Recomandările săptămânii, alese pentru tine:
+{% for produs in recomandari %}- {{ produs.nume }}: {{ produs.pret }} RON ({{ url_site }}{{ produs.get_absolute_url }})
+{% endfor %}
+Ultimele instrumente adăugate în magazin:
+{% for produs in noutati %}- {{ produs.nume }} ({{ produs.categorie.nume }})
+{% endfor %}
+Sfatul săptămânii: {{ sfat }}
+
+Echipa Symphonia Music Store
+{% endautoescape %}

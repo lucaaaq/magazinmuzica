@@ -1,0 +1,15 @@
+{% extends "magazin_muzica/baza.html" %}
+
+{% block title %}Adaugă produs{% endblock %}
+
+{% block content %}
+<section class="card">
+    <h1>Adaugă un instrument</h1>
+    <p>Prețul de vânzare se calculează din prețul de achiziție și adaosul comercial.</p>
+    <form method="post" enctype="multipart/form-data" novalidate>
+        {% csrf_token %}
+        {{ form.as_div }}
+        <button type="submit" class="btn">Salvează</button>
+    </form>
+</section>
+{% endblock %}

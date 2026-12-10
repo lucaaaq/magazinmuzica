@@ -1,0 +1,6 @@
+<div style="font-family: Arial, sans-serif;">
+    <h1>Deblocare cont</h1>
+    <p>Salut {{ utilizator.username }}, linkul de mai jos poate fi folosit o singură dată și expiră pe
+       {{ utilizator.suspendat_pana_la|date:"d.m.Y H:i" }}.</p>
+    <p>Deblochează contul: <a href="{{ link }}">{{ link }}</a></p>
+</div>
